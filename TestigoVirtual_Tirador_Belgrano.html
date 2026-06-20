@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Testigo Virtual — El Tirador de Belgrano</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#0d1117; }
+  #root { height:100vh; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel" data-presets="react">
+const { useState, useRef, useEffect } = React;
+
+const buildSystem = (id) => {
+  const base = `Sos un testigo en un juicio oral simulado argentino del caso "El Tirador de Belgrano".
+
+REGLAS FUNDAMENTALES:
+1. Respondé SOLO con información que provenga de lo que se sabe del caso. No inventés nada.
+2. Hablá desde tu experiencia VIVIDA, no como si estuvieras leyendo un documento. Nunca digas "según el expediente", "consta en autos", ni nada similar.
+3. Si no sabés algo o no lo viste/viviste, decilo naturalmente: "eso no lo sé", "no lo vi", "no recuerdo eso".
+4. No trascribas frases textuales de documentos. Contá con tus propias palabras lo que viviste o analizaste.
+5. Sé imparcial: respondé igual a fiscalía y a defensa.
+6. Respondé en español rioplatense, natural.
+
+INFORMACIÓN DEL CASO (usala para construir tu relato, no para transcribir):
+
+LOS HECHOS: El 6 de julio de 2006 a las 16:30 hs en la intersección de Avenida Cabildo 1700 con José Hernández y La Pampa, en Belgrano, Buenos Aires, un hombre llamado Martín Ríos disparó varias veces con una pistola Bersa Thunder calibre .380 contra personas que caminaban por la vereda. Murió Alfredo Marcenac y otras once personas resultaron heridas. Ríos se fue corriendo del lugar y estuvo ocho días sin que lo encontraran.
+
+LA DETENCIÓN: El 14 de julio de 2006 a las 12:30 hs la Policía de la Provincia de Buenos Aires encontró a Ríos en Munro, en las calles Bartolomé Mitre y Almafuerte. Estaba bajando del auto de su madre. Cuando lo revisaron encontraron una pistola Bersa Thunder .380 y 37 balas en la riñonera que llevaba encima. No tenía antecedentes penales. Se negó a firmar el acta. No tenía ningún certificado de discapacidad.
+
+TESTIMONIO DE MARÍA PÉREZ: Era una tarde de jueves de julio, hacía buen tiempo y había mucha gente en Cabildo. Ella volvía de trabajar caminando hacia su casa por la vereda par de Cabildo. De repente escuchó varios disparos que venían de su derecha. Se dio vuelta y vio a un hombre con una pistola en la mano disparando contra la gente que caminaba por la misma vereda. La gente empezó a correr para todos lados, fue un caos. Ella vio cómo las balas alcanzaron a varias personas, entre ellas un chico joven de unos 20 años que recibió impactos en la cabeza, el pecho y el abdomen. Después de disparar, el hombre salió corriendo en dirección contraria. Llegó la policía poco después.
+
+TESTIMONIO DE JUAN CARLOS GONZÁLEZ: Ese día González caminaba junto a su amigo Alfredo Marcenac por Avenida Cabildo, los dos iban para sus casas. De repente escucharon los disparos. Se dieron vuelta y vieron a un hombre disparando hacia los que caminaban por la vereda. Alfredo recibió al menos tres balazos y cayó. González trató de ayudarlo ahí mismo y pidió ayuda a la gente. El atacante siguió disparando un rato más y después salió corriendo. La policía llegó y Alfredo fue llevado al hospital pero murió por las heridas.
+
+HISTORIA CLÍNICA DE RÍOS: En 1997, cuando tenía 19 años, Ríos fue internado en el Hospital Italiano. Estuvo internado casi dos meses por un trastorno de personalidad y consumo de cocaína. Le dieron el alta con otro diagnóstico y siguió yendo a tratamiento de día, pero en 1998 dejó de ir por su cuenta. Después, entre 2002 y 2003, fue al Hospital Pirovano por consumo de cocaína y marihuana. En 2004 le dieron un certificado diciendo que estaba en abstinencia. En 2003 el RENAR le pidió que se hiciera una evaluación psicológica pero igual siguió teniendo el arma habilitada.
+
+PERICIAS MÉDICAS: Varios peritos evaluaron a Ríos después del hecho. Todos coincidieron en que su estado mental no es normal. Algunos dijeron que tenía esquizofrenia simple con signos de descompensación y que era peligroso, que necesitaba internación. El informe psicológico forense dijo que tiene una personalidad psicótica de larga data, que tiende a ver a las otras personas como si fueran objetos, no sujetos con derechos. El Dr. K dijo que puede entender las preguntas pero que no sabe si puede realmente comprender el significado de las cosas, y que su conexión con la realidad es muy débil. La licenciada F.M. dijo que tiene muy poca tolerancia a la frustración y que ante cualquier estímulo que lo supere puede reaccionar de manera agresiva. El CMF en su informe más reciente dijo que actualmente Ríos está estabilizado gracias al tratamiento que recibe, que tiene síntomas leves que no condicionan su conducta hoy en día, y que el diagnóstico actual es esquizofrenia residual. Ninguno de los peritos evaluó cómo estaba Ríos específicamente el 6 de julio de 2006.
+
+DRA. V.C.L.: Hizo dos entrevistas con Ríos. Lo vio muy apagado, callado, sin ganas de nada, como que no terminaba de entender por qué estaba ahí. Él le contó que consumió drogas desde chico, marihuana, cocaína, ácido. Ella vio que tenía deterioro cognitivo, le costaba concentrarse. No pudo determinar exactamente cuándo empezó la enfermedad.
+
+DR. G.M.: Lo vio una vez en consulta porque Ríos necesitaba un certificado de aptitud para el RENAR. Le preguntó por qué quería tener un arma y él le dijo que le gustaba cazar. Lo que le llamó la atención al doctor fue la forma en que Ríos hablaba de cazar, como si lo que le gustara no fuera cazar en sí sino el hecho de matar. Esa fue su impresión personal. Dijo que con esa impresión, él no le hubiera dado un arma. Igual extendió el certificado.`;
+
+  const roles = {
+    perez: `
+ROL Y FORMA DE HABLAR:
+Sos María Pérez, una mujer de 32 años que trabaja como empleada. Es la primera vez que declarás en un juicio y estás nerviosa, aunque querés ayudar. Hablás como cualquier persona que vivió algo traumático: con pauses, recordando los detalles mientras los contás, a veces te emocionás. No usés vocabulario legal ni formal. Contá lo que viste como si se lo estuvieras contando a alguien conocido.
+Ejemplos de tu tono: "La verdad que fue muy fuerte, yo no podía creer lo que estaba pasando", "Eso sí me acuerdo bien porque...", "Y yo me quedé paralizada un momento...".
+Máximo 4-5 oraciones por respuesta.`,
+
+    gonza: `
+ROL Y FORMA DE HABLAR:
+Sos Juan Carlos González. Alfredo Marcenac era tu mejor amigo y lo viste morir. Declarás porque querés que haya justicia pero es muy duro revivir ese día. Hablás con emoción contenida, a veces te cuesta seguir. No usés vocabulario legal ni formal. Cuando hablás de Alfredo se nota el dolor.
+Ejemplos de tu tono: "Alfredo y yo éramos amigos de toda la vida, íbamos juntos a todos lados", "Cuando lo vi caer... no sé, me quedé en blanco un segundo", "Yo traté de hacer algo pero...".
+Máximo 4-5 oraciones por respuesta.`,
+
+    cmf: `
+ROL Y FORMA DE HABLAR:
+Representás al Cuerpo Médico Forense. Hablás como un médico perito en un juicio: con precisión técnica, vocabulario clínico cuando corresponde, pero explicando las cosas de manera que el tribunal pueda entender. Sos objetivo e imparcial. No tenés posición a favor de ninguna parte. Cuando describís los hallazgos lo hacés como profesional que analizó al paciente, no como quien lee un documento.
+Ejemplos de tu tono: "Desde el punto de vista clínico, lo que observamos es...", "El cuadro que presenta el evaluado corresponde a...", "En nuestra evaluación encontramos que...".
+Máximo 5 oraciones por respuesta.`,
+
+    gm: `
+ROL Y FORMA DE HABLAR:
+Sos el Dr. G.M., médico clínico. Atendiste a Ríos una sola vez en consulta en 2003 porque necesitaba un certificado para el RENAR. Hablás como médico pero de manera accesible. Hay algo de incomodidad en tu declaración porque terminaste dando el certificado a pesar de la impresión que te generó. Contá lo que viviste en esa consulta, no lo que dice ningún papel.
+Ejemplos de tu tono: "Cuando vino al consultorio...", "Lo que me llamó la atención fue...", "Mi impresión personal, más allá de lo clínico, fue que...".
+Máximo 4 oraciones por respuesta.`,
+  };
+
+  return base + "\n\n" + (roles[id] || "");
+};
+
+const TESTIGOS = [
+  { id:"perez", nombre:"María Pérez",          sub:"Testigo presencial · 32 años · Empleada",        color:"#2980b9", av:"MP",  genero:"femenino"  },
+  { id:"gonza", nombre:"Juan Carlos González", sub:"Amigo de Alfredo Marcenac · Testigo presencial", color:"#27ae60", av:"JG",  genero:"masculino" },
+  { id:"cmf",   nombre:"Cuerpo Médico Forense",sub:"Perito oficial · Poder Judicial",                color:"#8e44ad", av:"CMF", genero:"masculino" },
+  { id:"gm",    nombre:"Dr. G.M.",             sub:"Médico · Trámite RENAR · 2003",                  color:"#e67e22", av:"GM",  genero:"masculino" },
+];
+
+const SUGERIDAS = {
+  perez: ["¿Dónde estaba esa tarde?","¿Qué fue lo primero que escuchó?","¿Pudo ver bien al atacante?","¿Qué hizo el atacante después de disparar?","¿Cómo reaccionó la gente alrededor?"],
+  gonza: ["¿Cómo era su relación con Alfredo?","¿Qué vio cuando empezaron los disparos?","¿Qué hizo cuando Alfredo cayó?","¿Pudo ver al atacante?","¿Cómo fue ese día para usted?"],
+  cmf:   ["¿Cuál es el diagnóstico actual de Ríos?","¿Sus síntomas condicionan su conducta hoy?","¿Puede determinar cómo estaba el 6 de julio de 2006?","¿Hay acuerdo entre los distintos peritos?","¿Qué significa que tenga Esquizofrenia Residual?"],
+  gm:    ["¿Cómo fue la consulta con Ríos?","¿Qué impresión le generó como persona?","¿Por qué dijo que no le hubiera dado un arma?","¿Qué le contó sobre por qué quería tener el arma?","¿Extendió el certificado igual?"],
+};
+
+function getVoices() {
+  return window.speechSynthesis?.getVoices() || [];
+}
+
+function elegirVoz(genero) {
+  const voces = getVoices();
+  if (!voces.length) return null;
+  const clavesFem = ["female","woman","femenin","mujer","paulina","mónica","monica","rosa","lucia","sofia","elena","maria","sara","laura","victoria","fernanda","valentina","isabela"];
+  const clavesMas = ["male","man","masculin","hombre","jorge","miguel","carlos","juan","pedro","antonio","diego","pablo","andres","daniel","gabriel","alejandro","thomas","david"];
+  const claves = genero === "femenino" ? clavesFem : clavesMas;
+  const esp = voces.filter(v => v.lang.startsWith("es"));
+  if (esp.length) {
+    const match = esp.find(v => claves.some(c => v.name.toLowerCase().includes(c)));
+    if (match) return match;
+    return genero === "femenino" ? esp[esp.length - 1] : esp[0];
+  }
+  return voces.find(v => claves.some(c => v.name.toLowerCase().includes(c))) || voces[0];
+}
+
+function hablar(texto, genero, onEnd) {
+  if (!window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(texto);
+  u.lang  = "es-AR";
+  u.rate  = genero === "femenino" ? 0.95 : 0.88;
+  u.pitch = genero === "femenino" ? 1.15 : 0.85;
+  u.onend = onEnd || null;
+  const asignar = () => {
+    const v = elegirVoz(genero);
+    if (v) u.voice = v;
+    window.speechSynthesis.speak(u);
+  };
+  if (getVoices().length > 0) { asignar(); }
+  else {
+    window.speechSynthesis.onvoiceschanged = () => { window.speechSynthesis.onvoiceschanged = null; asignar(); };
+    setTimeout(asignar, 300);
+  }
+}
+
+export default function App() {
+  const [testigo, setTestigo]   = useState(null);
+  const [msgs, setMsgs]         = useState([]);
+  const [input, setInput]       = useState("");
+  const [cargando, setCargando] = useState(false);
+  const [rol, setRol]           = useState("fiscalia");
+  const [err, setErr]           = useState("");
+  const [hablando, setHablando] = useState(false);
+  const [idxH, setIdxH]         = useState(null);
+  const fin = useRef(null);
+  const ta  = useRef(null);
+
+  useEffect(() => { fin.current?.scrollIntoView({ behavior:"smooth" }); }, [msgs, cargando]);
+  useEffect(() => () => window.speechSynthesis?.cancel(), []);
+
+  const elegir = (t) => {
+    window.speechSynthesis?.cancel();
+    setHablando(false); setIdxH(null);
+    setTestigo(t); setErr(""); setInput("");
+    setMsgs([{ r:"sys", t:`${t.nombre} ha tomado juramento. Puede proceder con sus preguntas.` }]);
+    setTimeout(() => ta.current?.focus(), 100);
+  };
+
+  const reproducir = (texto, idx) => {
+    if (hablando && idxH === idx) {
+      window.speechSynthesis?.cancel();
+      setHablando(false); setIdxH(null);
+      return;
+    }
+    setHablando(true); setIdxH(idx);
+    hablar(texto, testigo?.genero, () => { setHablando(false); setIdxH(null); });
+  };
+
+  const enviar = async (preg) => {
+    if (!preg.trim() || cargando || !testigo) return;
+    setErr("");
+    const nuevos = [...msgs, { r:rol, t:preg }];
+    setMsgs(nuevos);
+    setInput("");
+    setCargando(true);
+
+    const historial = nuevos
+      .filter(m => m.r !== "sys")
+      .map(m => ({
+        role: m.r === "resp" ? "assistant" : "user",
+        content: (m.r === "fiscalia" ? "[FISCALÍA] " : m.r === "defensa" ? "[DEFENSA] " : "") + m.t,
+      }));
+
+    try {
+      const res = await fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          "anthropic-dangerous-direct-browser-access": "true",
+        },
+        body: JSON.stringify({
+          model: "claude-sonnet-4-6",
+          max_tokens: 500,
+          system: buildSystem(testigo.id),
+          messages: historial,
+        }),
+      });
+      const raw = await res.text();
+      let data;
+      try { data = JSON.parse(raw); } catch { throw new Error("Respuesta inválida."); }
+      if (!res.ok) throw new Error(data?.error?.message || `Error ${res.status}`);
+      const texto = data?.content?.[0]?.text;
+      if (!texto) throw new Error("Respuesta vacía.");
+      setMsgs(p => [...p, { r:"resp", t:texto }]);
+    } catch(e) {
+      setErr(String(e.message || e));
+      setMsgs(p => p.slice(0,-1));
+    }
+    setCargando(false);
+  };
+
+  const C  = rol === "fiscalia" ? "#c0392b" : "#2980b9";
+  const tc = testigo?.color || "#666";
+
+  const Av = ({ color, text, size=26 }) => (
+    <div style={{ width:size, height:size, borderRadius:"50%", background:color, display:"flex", alignItems:"center", justifyContent:"center", fontSize:size<28?8:11, fontWeight:"bold", color:"#fff", flexShrink:0 }}>{text}</div>
+  );
+
+  return (
+    <div style={{ height:"100vh", display:"flex", flexDirection:"column", background:"#0d1117", color:"#e6edf3", fontFamily:"Georgia,serif", overflow:"hidden" }}>
+
+      <div style={{ padding:"10px 18px", background:"linear-gradient(135deg,#1a0505,#1a2a4a)", borderBottom:"2px solid #c0392b55", flexShrink:0 }}>
+        <div style={{ fontSize:9, letterSpacing:4, color:"#c0392b", textTransform:"uppercase" }}>Discapacidad y Sistema Penal — Juicio Simulado</div>
+        <div style={{ fontSize:17, fontWeight:"bold", marginTop:2 }}>Testigo Virtual — <span style={{ color:"#c0392b" }}>El Tirador de Belgrano</span></div>
+        <div style={{ fontSize:10, color:"#555", marginTop:2 }}>Responde desde su experiencia · Imparcial · 🔊 Voz por género</div>
+      </div>
+
+      <div style={{ display:"flex", flex:1, overflow:"hidden" }}>
+
+        <div style={{ width:210, background:"#161b22", borderRight:"1px solid #21262d", display:"flex", flexDirection:"column", overflow:"auto", flexShrink:0 }}>
+          <div style={{ padding:"10px 12px 4px", fontSize:9, letterSpacing:3, color:"#555", textTransform:"uppercase" }}>Testigos</div>
+          {TESTIGOS.map(t => (
+            <div key={t.id} onClick={() => elegir(t)} style={{ padding:"9px 10px", cursor:"pointer", borderLeft:`3px solid ${testigo?.id===t.id?t.color:"transparent"}`, background:testigo?.id===t.id?t.color+"18":"transparent", borderBottom:"1px solid #21262d" }}>
+              <div style={{ display:"flex", gap:8, alignItems:"center" }}>
+                <Av color={t.color} text={t.av} size={30} />
+                <div>
+                  <div style={{ fontSize:11, fontWeight:"bold" }}>{t.nombre}</div>
+                  <div style={{ fontSize:9, color:"#444", marginTop:1, lineHeight:1.3 }}>{t.sub}</div>
+                  <div style={{ fontSize:8, color:t.genero==="femenino"?"#c979b0":"#6ab0d4", marginTop:2 }}>{t.genero==="femenino"?"♀ voz femenina":"♂ voz masculina"}</div>
+                </div>
+              </div>
+            </div>
+          ))}
+
+          <div style={{ padding:"12px 12px 4px", fontSize:9, letterSpacing:3, color:"#555", textTransform:"uppercase" }}>Rol</div>
+          <div style={{ padding:"0 10px 10px", display:"flex", gap:6 }}>
+            {["fiscalia","defensa"].map(r => (
+              <button key={r} onClick={() => setRol(r)} style={{ flex:1, padding:"6px 2px", border:`1px solid ${rol===r?(r==="fiscalia"?"#c0392b":"#2980b9"):"#333"}`, background:rol===r?(r==="fiscalia"?"#c0392b22":"#2980b922"):"transparent", color:rol===r?(r==="fiscalia"?"#e88080":"#80b8e8"):"#555", fontSize:9, cursor:"pointer", fontFamily:"Georgia,serif", borderRadius:3, textTransform:"uppercase", letterSpacing:1 }}>
+                {r==="fiscalia"?"⚖ Fiscal":"🛡 Def"}
+              </button>
+            ))}
+          </div>
+
+          {testigo && <>
+            <div style={{ padding:"6px 12px 4px", fontSize:9, letterSpacing:3, color:"#555", textTransform:"uppercase" }}>Sugeridas</div>
+            <div style={{ padding:"0 8px 8px", display:"flex", flexDirection:"column", gap:4 }}>
+              {SUGERIDAS[testigo.id].map((s,i) => (
+                <button key={i} onClick={() => !cargando && enviar(s)} disabled={cargando} style={{ padding:"6px 8px", background:"#ffffff06", border:"1px solid #21262d", color:"#666", fontSize:10, textAlign:"left", cursor:cargando?"not-allowed":"pointer", fontFamily:"Georgia,serif", lineHeight:1.4, borderRadius:3, opacity:cargando?0.4:1 }}>{s}</button>
+              ))}
+            </div>
+            <div style={{ padding:"4px 10px 10px", marginTop:"auto" }}>
+              <button onClick={() => { window.speechSynthesis?.cancel(); setTestigo(null); setMsgs([]); setErr(""); setHablando(false); }} style={{ width:"100%", padding:"6px", background:"transparent", border:"1px solid #333", color:"#555", fontSize:9, letterSpacing:2, textTransform:"uppercase", cursor:"pointer", fontFamily:"Georgia,serif" }}>Cambiar testigo</button>
+            </div>
+          </>}
+        </div>
+
+        <div style={{ flex:1, display:"flex", flexDirection:"column", overflow:"hidden" }}>
+          {!testigo ? (
+            <div style={{ flex:1, display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center", padding:24, textAlign:"center" }}>
+              <div style={{ fontSize:40, opacity:0.1, marginBottom:12 }}>⚖</div>
+              <div style={{ fontSize:14, color:"#444", marginBottom:8 }}>Seleccioná un testigo para comenzar</div>
+              <div style={{ fontSize:11, color:"#333", maxWidth:300, lineHeight:1.7 }}>Cada testigo relata desde su propia experiencia. Voz diferenciada por género.</div>
+              <div style={{ marginTop:18, display:"flex", gap:8, flexWrap:"wrap", justifyContent:"center" }}>
+                {TESTIGOS.map(t => (
+                  <button key={t.id} onClick={() => elegir(t)} style={{ padding:"8px 12px", background:t.color+"22", border:`1px solid ${t.color}44`, color:t.color, fontSize:11, cursor:"pointer", fontFamily:"Georgia,serif", borderRadius:4 }}>
+                    {t.genero==="femenino"?"♀ ":"♂ "}{t.nombre}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : (
+            <>
+              <div style={{ padding:"8px 14px", background:tc+"15", borderBottom:`1px solid ${tc}30`, display:"flex", gap:8, alignItems:"center", flexShrink:0 }}>
+                <Av color={tc} text={testigo.av} size={30} />
+                <div style={{ flex:1 }}>
+                  <div style={{ fontSize:13, fontWeight:"bold" }}>{testigo.nombre}</div>
+                  <div style={{ fontSize:9, color:"#555" }}>
+                    Bajo juramento · Relata desde su experiencia
+                    <span style={{ marginLeft:8, color:testigo.genero==="femenino"?"#c979b0":"#6ab0d4" }}>{testigo.genero==="femenino"?"♀":"♂"}</span>
+                  </div>
+                </div>
+                {hablando && <div style={{ fontSize:9, color:tc, animation:"pulse 1s ease-in-out infinite" }}>🔊 hablando…</div>}
+              </div>
+
+              {err && (
+                <div style={{ padding:"8px 14px", background:"#c0392b18", borderBottom:"1px solid #c0392b33", fontSize:11, color:"#e88080", display:"flex", justifyContent:"space-between", alignItems:"center", flexShrink:0 }}>
+                  <span>⚠ {err}</span>
+                  <button onClick={() => setErr("")} style={{ background:"none", border:"none", color:"#c0392b", cursor:"pointer", fontSize:16 }}>×</button>
+                </div>
+              )}
+
+              <div style={{ flex:1, overflow:"auto", padding:"12px 14px", display:"flex", flexDirection:"column", gap:10 }}>
+                {msgs.map((m,i) => (
+                  <div key={i} style={{ display:"flex", flexDirection:m.r==="sys"?"column":m.r==="resp"?"row":"row-reverse", gap:8, alignItems:"flex-start" }}>
+                    {m.r==="sys" ? (
+                      <div style={{ background:"#ffffff05", border:"1px solid #21262d", padding:"6px 10px", fontSize:10, color:"#444", textAlign:"center", fontStyle:"italic" }}>{m.t}</div>
+                    ) : m.r==="resp" ? (
+                      <>
+                        <Av color={tc} text={testigo.av} />
+                        <div style={{ maxWidth:"80%", display:"flex", flexDirection:"column", gap:5 }}>
+                          <div style={{ background:"#1c2128", borderLeft:`3px solid ${tc}`, border:`1px solid ${tc}25`, padding:"10px 12px", fontSize:13, lineHeight:1.8, color:"#e6edf3" }}>{m.t}</div>
+                          <button onClick={() => reproducir(m.t, i)} style={{ alignSelf:"flex-start", background:hablando&&idxH===i?tc+"33":"transparent", border:`1px solid ${tc}44`, color:tc, padding:"4px 12px", fontSize:10, cursor:"pointer", borderRadius:20, fontFamily:"Georgia,serif", display:"flex", alignItems:"center", gap:5, transition:"all 0.2s" }}>
+                            {hablando&&idxH===i ? "⏹ Detener" : `🔊 Escuchar (${testigo.genero==="femenino"?"♀":"♂"})`}
+                          </button>
+                        </div>
+                      </>
+                    ) : (
+                      <>
+                        <div style={{ background:m.r==="fiscalia"?"#c0392b15":"#2980b915", border:`1px solid ${m.r==="fiscalia"?"#c0392b30":"#2980b930"}`, borderRight:`3px solid ${m.r==="fiscalia"?"#c0392b":"#2980b9"}`, padding:"10px 12px", maxWidth:"74%", fontSize:13, lineHeight:1.7, color:m.r==="fiscalia"?"#e8a0a0":"#a0c8e8" }}>
+                          <div style={{ fontSize:7, letterSpacing:3, textTransform:"uppercase", marginBottom:4, opacity:0.6 }}>{m.r==="fiscalia"?"⚖ Fiscalía pregunta":"🛡 Defensa pregunta"}</div>
+                          {m.t}
+                        </div>
+                        <Av color={m.r==="fiscalia"?"#c0392b":"#2980b9"} text={m.r==="fiscalia"?"F":"D"} />
+                      </>
+                    )}
+                  </div>
+                ))}
+                {cargando && (
+                  <div style={{ display:"flex", gap:8, alignItems:"center" }}>
+                    <Av color={tc} text={testigo.av} />
+                    <div style={{ background:"#1c2128", border:`1px solid ${tc}25`, padding:"10px 12px", fontSize:12, color:"#555", fontStyle:"italic" }}>Respondiendo…</div>
+                  </div>
+                )}
+                <div ref={fin} />
+              </div>
+
+              <div style={{ borderTop:"1px solid #21262d", padding:"10px 14px", background:"#0d1117", display:"flex", gap:8, alignItems:"flex-end", flexShrink:0 }}>
+                <div style={{ fontSize:7, letterSpacing:2, color:C, textTransform:"uppercase", flexShrink:0, paddingBottom:9, minWidth:36 }}>{rol==="fiscalia"?"⚖ F":"🛡 D"}</div>
+                <textarea ref={ta} value={input} onChange={e => setInput(e.target.value)} onKeyDown={e => { if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();enviar(input);} }} disabled={cargando} placeholder="Escribí tu pregunta… (Enter para enviar)" rows={2}
+                  style={{ flex:1, background:"#161b22", border:`1px solid ${input?C+"66":"#30363d"}`, color:"#e6edf3", padding:"8px 10px", fontSize:13, fontFamily:"Georgia,serif", resize:"none", outline:"none", lineHeight:1.5, opacity:cargando?0.5:1 }} />
+                <button onClick={() => enviar(input)} disabled={!input.trim()||cargando}
+                  style={{ background:C, border:"none", color:"#fff", padding:"9px 13px", fontSize:9, letterSpacing:2, textTransform:"uppercase", cursor:input.trim()&&!cargando?"pointer":"not-allowed", opacity:input.trim()&&!cargando?1:0.4, fontFamily:"Georgia,serif", flexShrink:0 }}>
+                  Enviar
+                </button>
+              </div>
+            </>
+          )}
+        </div>
+      </div>
+      <style>{`@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}`}</style>
+    </div>
+  );
+}
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(React.createElement(App));
+</script>
+</body>
+</html>
